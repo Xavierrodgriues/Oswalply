@@ -18,14 +18,14 @@ export const Route = createFileRoute("/privacy-policy")({
 function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-      <p className="font-mono text-xs font-medium uppercase tracking-widest text-sage">
+      <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange">
         Privacy Policy
       </p>
       <h1 className="mt-2 font-serif text-3xl tracking-tight text-foreground sm:text-4xl">
         Privacy Policy
       </h1>
 
-      <div className="mt-6 rounded-xl border border-border bg-card p-6 sm:p-8">
+      <div data-aos="fade-up" className="mt-6 rounded-xl border border-border bg-card p-6 sm:p-8">
         <p className="text-base leading-relaxed text-foreground">
           Add the client-approved Privacy Policy before collecting enquiry details.
         </p>

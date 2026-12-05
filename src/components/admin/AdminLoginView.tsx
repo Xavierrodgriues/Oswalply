@@ -40,7 +40,7 @@ export function AdminLoginView({ onSuccess }: AdminLoginViewProps) {
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-sage">Oswalply CMS</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-orange">Oswalply CMS</p>
             <h1 className="text-xl font-semibold tracking-tight text-foreground">Admin Sign In</h1>
           </div>
         </div>

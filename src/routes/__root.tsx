@@ -12,6 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import aosCss from "aos/dist/aos.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -112,6 +113,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
+        href: aosCss,
+      },
+      {
+        rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -139,9 +144,28 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const isAdminRoute = useRouterState({
-    select: (s) => s.location.pathname.startsWith("/admin"),
+  const pathname = useRouterState({
+    select: (s) => s.location.pathname,
   });
+  const isAdminRoute = pathname.startsWith("/admin");
+
+  useEffect(() => {
+    let active = true;
+    void import("aos").then((mod) => {
+      if (!active) return;
+      const AOS = mod.default;
+      AOS.init({
+        duration: 700,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 40,
+      });
+      AOS.refresh();
+    });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

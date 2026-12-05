@@ -18,23 +18,23 @@ export function SiteFooter() {
   const footer = footerPage?.content ?? FALLBACK_FOOTER_CONTENT;
 
   return (
-    <footer className="border-t border-border bg-secondary/50">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-12">
+    <footer className="border-t-2 border-orange bg-obsidian text-obsidian-foreground">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div data-aos="fade-up" className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Link to="/" className="inline-flex items-center gap-2.5 text-foreground">
-              <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-primary text-xs font-semibold tracking-wider text-primary-foreground">
+            <Link to="/" className="inline-flex items-center gap-2.5 text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange text-xs font-bold tracking-wider text-white">
                 OS
               </span>
-              <span className="text-lg font-semibold tracking-tight">Oswalply</span>
+              <span className="text-lg font-bold tracking-tight">Oswalply</span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/70">
               {footer.description}
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-orange">
               Navigation
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -44,7 +44,7 @@ export function SiteFooter() {
                   <li key={label}>
                     <Link
                       to={target}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      className="text-sm text-white/75 transition-colors hover:text-orange"
                     >
                       {label}
                     </Link>
@@ -55,7 +55,7 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-5">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-orange">
               Categories
             </h2>
             <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -64,7 +64,7 @@ export function SiteFooter() {
                   <Link
                     to="/products/$categorySlug"
                     params={{ categorySlug: cat.slug }}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-sm text-white/75 transition-colors hover:text-orange"
                   >
                     {cat.title}
                   </Link>
@@ -74,16 +74,13 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>Oswalply — Residential &amp; Commercial Interior Materials</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link
-              to="/privacy-policy"
-              className="underline underline-offset-4 hover:text-foreground"
-            >
+            <Link to="/privacy-policy" className="underline underline-offset-4 hover:text-orange">
               Privacy Policy
             </Link>
-            <Link to="/admin" className="underline underline-offset-4 hover:text-foreground">
+            <Link to="/admin" className="underline underline-offset-4 hover:text-orange">
               Admin
             </Link>
             <span>

@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { BrandMarquee } from "@/components/BrandMarquee";
 import { ProductCatalogExplorer } from "@/components/ProductCatalogExplorer";
 import {
   categoriesQueryOptions,
@@ -45,21 +47,33 @@ function ProductsCataloguePage() {
 
   const content = page?.content ?? FALLBACK_PRODUCTS_CONTENT;
 
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
-        <p className="font-mono text-xs font-medium uppercase tracking-widest text-sage">
-          Products Catalogue
-        </p>
-        <h1 className="mt-2 font-serif text-3xl tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-          {content.title}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          {content.description}
-        </p>
-      </div>
+  const allBrands = useMemo(() => {
+    const set = new Set<string>();
+    for (const c of categories) {
+      for (const b of c.brand_names) set.add(b);
+    }
+    return Array.from(set);
+  }, [categories]);
 
-      <div className="mt-8">
+  return (
+    <div>
+      <section className="bg-obsidian py-12 text-obsidian-foreground sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div data-aos="fade-up" className="max-w-3xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange">
+              Products Catalogue
+            </p>
+            <h1 className="mt-2 font-serif text-3xl tracking-tight text-white sm:text-4xl lg:text-5xl">
+              {content.title}
+            </h1>
+            <p className="mt-3 text-base leading-relaxed text-white/75">{content.description}</p>
+          </div>
+        </div>
+      </section>
+
+      <BrandMarquee label="Brands" items={allBrands} variant="light" reverse />
+
+      <div data-aos="fade-up" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <ProductCatalogExplorer
           key={`${search.category ?? "all"}-${search.brand ?? "all"}-${search.q ?? ""}`}
           products={products}

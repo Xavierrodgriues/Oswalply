@@ -94,7 +94,7 @@ function ProductDetailPage() {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-12">
         {/* Product Image */}
-        <div className="lg:col-span-6">
+        <div data-aos="fade-right" className="lg:col-span-6">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-muted">
             <img
               src={product.image_url}
@@ -105,11 +105,11 @@ function ProductDetailPage() {
         </div>
 
         {/* Product Overview & Specs */}
-        <div className="lg:col-span-6">
+        <div data-aos="fade-left" className="lg:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{product.brand}</Badge>
+            <Badge className="border-0 bg-orange text-white">{product.brand}</Badge>
             {category && <Badge variant="outline">{category.title}</Badge>}
-            <span className="rounded bg-secondary px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
+            <span className="rounded bg-obsidian px-2.5 py-0.5 font-mono text-xs font-medium text-white">
               Code: {product.product_code}
             </span>
           </div>
@@ -118,7 +118,7 @@ function ProductDetailPage() {
             {product.name}
           </h1>
 
-          <p className="mt-2 text-sm font-medium text-sage">{product.key_spec}</p>
+          <p className="mt-2 text-sm font-semibold text-orange">{product.key_spec}</p>
 
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">{product.overview}</p>
 
@@ -182,7 +182,7 @@ function ProductDetailPage() {
 
       {/* Model-specific or category FAQs */}
       {combinedFaqs.length > 0 && (
-        <section className="mt-14 border-t border-border pt-10">
+        <section data-aos="fade-up" className="mt-14 border-t border-border pt-10">
           <div className="max-w-3xl">
             <h2 className="font-serif text-2xl tracking-tight text-foreground sm:text-3xl">
               Frequently Asked Questions
