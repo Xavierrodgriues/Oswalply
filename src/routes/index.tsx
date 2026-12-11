@@ -12,6 +12,11 @@ import {
 import { useMemo } from "react";
 import { BrandMarquee } from "@/components/BrandMarquee";
 import { HeroShowcaseCarousel } from "@/components/HeroShowcaseCarousel";
+import {
+  AudienceBentoSection,
+  MissionVisionSection,
+  SourcingProcessSection,
+} from "@/components/HomeShowcaseSections";
 import { Button } from "@/components/ui/button";
 import {
   categoriesQueryOptions,
@@ -198,13 +203,16 @@ function HomePage() {
         linkType="text"
       />
 
+      {/* Mission, Vision & Sourcing Principles */}
+      <MissionVisionSection />
+
       {/* What are you working on? — Black Section with AOS */}
       <section className="bg-obsidian py-16 text-obsidian-foreground lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div data-aos="fade-up" className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange">
-                02 / Project Workflows
+                03 / Project Workflows
               </p>
               <h2 className="mt-2 font-serif text-3xl tracking-tight text-white sm:text-4xl">
                 {content.projects_title}
@@ -255,6 +263,12 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Interactive 4-Step Sourcing Pipeline */}
+      <SourcingProcessSection />
+
+      {/* Role-Specific Interior Sourcing Bento */}
+      <AudienceBentoSection />
+
       {/* Have a drawing or material list? — AOS Directional Split */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-lg lg:grid lg:grid-cols-12">
@@ -294,7 +308,7 @@ function HomePage() {
             className="flex flex-col justify-center bg-white p-8 text-foreground sm:p-10 lg:col-span-7"
           >
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-orange">
-              03 / Request a Quote
+              06 / Request a Quote
             </p>
             <p className="mt-4 text-base leading-relaxed text-foreground sm:text-lg">
               {content.requirements_body}
