@@ -1,5 +1,5 @@
-import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowRight, Layers, PackageSearch, Search, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { CatalogCategory, CatalogProduct } from "@/lib/oswalply-data";
+import { cn } from "@/lib/utils";
 
 interface ProductCatalogExplorerProps {
   products: CatalogProduct[];
@@ -123,6 +124,12 @@ export function ProductCatalogExplorer({
     });
   }, [productsInScope, selectedBrand, attributeFilters, searchQuery, categoryTitleMap]);
 
+  useEffect(() => {
+    void import("aos").then((mod) => {
+      mod.default.refresh();
+    });
+  }, [filteredProducts.length, effectiveCategorySlug, selectedBrand]);
+
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
     (!lockedCategorySlug && selectedCategory !== ALL_VALUE) ||
@@ -145,21 +152,90 @@ export function ProductCatalogExplorer({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-lg border border-border bg-card p-4 sm:p-5">
-        <div className="grid gap-3 md:grid-cols-12">
+    <div className="space-y-8">
+      {/* Charcoal Architectural Filter Console */}
+      <div className="rounded-2xl border border-white/10 bg-obsidian p-5 text-white shadow-xl sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange/15 text-orange">
+              <SlidersHorizontal className="h-4 w-4" />
+            </span>
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-orange">
+                Catalogue Filter Console
+              </p>
+              <p className="text-xs text-white/65">
+                Showing <strong className="text-white">{filteredProducts.length}</strong> of{" "}
+                <strong className="text-white">{productsInScope.length}</strong> products
+              </p>
+            </div>
+          </div>
+
+          {hasActiveFilters && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={clearAllFilters}
+              className="h-8 gap-1.5 border-orange/40 bg-orange/10 px-3 text-xs font-semibold text-orange hover:bg-orange hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+              Clear filters
+            </Button>
+          )}
+        </div>
+
+        {/* Interactive Category Quick-Switch Pills (when viewing all categories) */}
+        {!lockedCategorySlug && categories.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-2 border-b border-white/10 pb-4">
+            <button
+              type="button"
+              onClick={() => handleCategoryChange(ALL_VALUE)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                selectedCategory === ALL_VALUE
+                  ? "border-orange bg-orange text-white shadow-xs"
+                  : "border-white/15 bg-obsidian-card text-white/80 hover:border-orange hover:text-white",
+              )}
+            >
+              <Layers className="h-3 w-3" />
+              All ({products.length})
+            </button>
+            {categories.map((cat) => {
+              const isSelected = selectedCategory === cat.slug;
+              return (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => handleCategoryChange(cat.slug)}
+                  className={cn(
+                    "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                    isSelected
+                      ? "border-orange bg-orange text-white shadow-xs"
+                      : "border-white/15 bg-obsidian-card text-white/80 hover:border-orange hover:text-white",
+                  )}
+                >
+                  {cat.title}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Search + Category + Brand Select Controls */}
+        <div className="mt-4 grid gap-3 md:grid-cols-12">
           <div className={lockedCategorySlug ? "md:col-span-7" : "md:col-span-5"}>
             <label htmlFor="catalogue-search" className="sr-only">
               {searchPlaceholder}
             </label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-orange" />
               <Input
                 id="catalogue-search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="pl-9"
+                className="h-10 border-white/15 bg-white pl-9 text-foreground placeholder:text-muted-foreground focus-visible:border-orange focus-visible:ring-orange/30"
               />
             </div>
           </div>
@@ -167,7 +243,10 @@ export function ProductCatalogExplorer({
           {!lockedCategorySlug && (
             <div className="md:col-span-4">
               <Select value={selectedCategory} onValueChange={handleCategoryChange}>
-                <SelectTrigger aria-label="Filter by Category" className="w-full">
+                <SelectTrigger
+                  aria-label="Filter by Category"
+                  className="h-10 w-full border-white/15 bg-white text-foreground focus:border-orange"
+                >
                   <SelectValue placeholder="All Categories" />
                 </SelectTrigger>
                 <SelectContent>
@@ -184,7 +263,10 @@ export function ProductCatalogExplorer({
 
           <div className={lockedCategorySlug ? "md:col-span-5" : "md:col-span-3"}>
             <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-              <SelectTrigger aria-label="Filter by Brand" className="w-full">
+              <SelectTrigger
+                aria-label="Filter by Brand"
+                className="h-10 w-full border-white/15 bg-white text-foreground focus:border-orange"
+              >
                 <SelectValue placeholder="All Brands" />
               </SelectTrigger>
               <SelectContent>
@@ -199,11 +281,12 @@ export function ProductCatalogExplorer({
           </div>
         </div>
 
+        {/* Category-Specific Technical Attribute Filters */}
         {categorySpecificFilterKeys.length > 0 && (
-          <div className="mt-4 border-t border-border/70 pt-4">
-            <div className="mb-2.5 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Category Filters</span>
+          <div className="mt-4 border-t border-white/10 pt-4">
+            <div className="mb-3 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-orange">
+              <ArrowRight className="h-3 w-3" />
+              <span>Category Specification Filters</span>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {categorySpecificFilterKeys.map((filterKey) => {
@@ -219,7 +302,10 @@ export function ProductCatalogExplorer({
                       }))
                     }
                   >
-                    <SelectTrigger aria-label={`Filter by ${filterKey}`} className="w-full">
+                    <SelectTrigger
+                      aria-label={`Filter by ${filterKey}`}
+                      className="h-10 w-full border-white/15 bg-white text-foreground focus:border-orange"
+                    >
                       <SelectValue placeholder={filterKey} />
                     </SelectTrigger>
                     <SelectContent>
@@ -236,37 +322,22 @@ export function ProductCatalogExplorer({
             </div>
           </div>
         )}
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span>
-            Showing {filteredProducts.length} of {productsInScope.length} products
-          </span>
-          {hasActiveFilters && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={clearAllFilters}
-              className="h-7 gap-1 px-2 text-xs"
-            >
-              <X className="h-3.5 w-3.5" />
-              Clear filters
-            </Button>
-          )}
-        </div>
       </div>
 
+      {/* Product Grid or Styled Empty State */}
       {filteredProducts.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border bg-card px-6 py-14 text-center">
-          <h3 className="text-base font-semibold text-foreground">{emptyTitle}</h3>
-          <p className="mt-1.5 text-sm text-muted-foreground">{emptyDescription}</p>
+        <div className="rounded-2xl border border-dashed border-orange/40 bg-obsidian px-6 py-16 text-center text-white shadow-sm">
+          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange/15 text-orange">
+            <PackageSearch className="h-6 w-6" />
+          </span>
+          <h3 className="mt-4 font-serif text-2xl font-normal text-white">{emptyTitle}</h3>
+          <p className="mx-auto mt-2 max-w-md text-sm text-white/70">{emptyDescription}</p>
           {hasActiveFilters && (
             <Button
               type="button"
-              variant="outline"
               size="sm"
               onClick={clearAllFilters}
-              className="mt-4"
+              className="mt-6 bg-orange text-white hover:bg-orange/90"
             >
               Clear filters
             </Button>
